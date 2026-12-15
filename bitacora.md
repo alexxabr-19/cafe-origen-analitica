@@ -30,3 +30,125 @@ Los clientes C01, C02 y C03 aparecen en diferentes registros de ventas.
 
 ### Integridad de los datos
 Se conservarán los 12 registros originales sin modificar sus valores. Las transformaciones necesarias se realizarán mediante las funciones de análisis.
+
+
+
+## MiniReto Día 1 - Parte 2
+
+### Plan de los algoritmos en pseudocódigo
+
+#### 1. valorVenta
+
+- Recibir un registro de venta.
+- Multiplicar la cantidad por el precio unitario.
+- Retornar el resultado.
+
+#### 2. totalVendido
+
+- Inicializar el acumulador total en 0.
+- Recorrer cada venta del arreglo.
+- Calcular el valor de cada venta.
+- Sumar el valor al acumulador.
+- Retornar el total acumulado.
+
+#### 3. unidadesVendidas
+
+- Inicializar el acumulador de unidades en 0.
+- Recorrer cada venta del arreglo.
+- Sumar la cantidad de cada venta al acumulador.
+- Retornar las unidades acumuladas.
+
+#### 4. ventaMayor
+
+- Si el arreglo está vacío, retornar null.
+- Inicializar la venta mayor con el primer registro.
+- Recorrer las ventas del arreglo.
+- Comparar el valor de la venta actual con el valor de la venta mayor.
+- Si el valor actual es superior, actualizar la venta mayor.
+- Retornar el registro completo de la venta mayor.
+
+#### 5. ticketPromedio
+
+- Inicializar el contador de ventas válidas en 0.
+- Obtener el valor total vendido.
+- Recorrer cada venta del arreglo.
+- Si la cantidad es mayor que 0, incrementar el contador.
+- Si el contador es igual a 0, retornar 0.
+- Dividir el valor total entre el contador de ventas válidas.
+- Retornar el promedio.
+
+#### 6. ventasPorCiudad
+
+- Inicializar el acumulador total en 0.
+- Normalizar el nombre de la ciudad recibida.
+- Recorrer cada venta del arreglo.
+- Normalizar la ciudad de cada registro.
+- Si ambas ciudades coinciden, sumar el valor de la venta al acumulador.
+- Retornar el total acumulado.
+
+
+### Tabla de traza 1: totalVendido
+
+Valor inicial del acumulador: total = 0.
+
+| ID | Cantidad | Precio | Valor venta | Total acumulado |
+|---|---:|---:|---:|---:|
+| 1 | 2 | 42000 | 84000 | 84000 |
+| 2 | 1 | 26000 | 26000 | 110000 |
+| 3 | 1 | 95000 | 95000 | 205000 |
+| 4 | 1 | 42000 | 42000 | 247000 |
+| 5 | 3 | 45000 | 135000 | 382000 |
+| 6 | 2 | 26000 | 52000 | 434000 |
+| 7 | 1 | 120000 | 120000 | 554000 |
+| 8 | 0 | 42000 | 0 | 554000 |
+| 9 | 2 | 45000 | 90000 | 644000 |
+| 10 | 4 | 42000 | 168000 | 812000 |
+| 11 | 1 | 95000 | 95000 | 907000 |
+| 12 | 3 | 26000 | 78000 | 985000 |
+
+**Resultado manual:** 985000.
+
+### Tabla de traza 2: ventaMayor
+
+Valor inicial de mayor: registro con ID 1, cuyo valor es 84000.
+
+| ID actual | Valor actual | ¿Supera al mayor? | ID mayor | Valor mayor |
+|---|---:|---|---|---:|
+| 1 | 84000 | No | 1 | 84000 |
+| 2 | 26000 | No | 1 | 84000 |
+| 3 | 95000 | Sí | 3 | 95000 |
+| 4 | 42000 | No | 3 | 95000 |
+| 5 | 135000 | Sí | 5 | 135000 |
+| 6 | 52000 | No | 5 | 135000 |
+| 7 | 120000 | No | 5 | 135000 |
+| 8 | 0 | No | 5 | 135000 |
+| 9 | 90000 | No | 5 | 135000 |
+| 10 | 168000 | Sí | 10 | 168000 |
+| 11 | 95000 | No | 10 | 168000 |
+| 12 | 78000 | No | 10 | 168000 |
+
+**Resultado manual:** registro con ID 10, cuyo valor es 168000.
+
+### Decisiones sobre casos borde
+
+| Función | Resultado con arreglo vacío | Justificación |
+|---|---|---|
+| totalVendido | 0 | No existen valores para acumular. |
+| unidadesVendidas | 0 | No existen unidades vendidas. |
+| ventaMayor | null | No existe un registro que pueda considerarse el mayor. |
+| ticketPromedio | 0 | Se evita dividir entre cero cuando no hay ventas válidas. |
+| ventasPorCiudad | 0 | No existen ventas para la ciudad consultada. |
+
+La función valorVenta recibe un objeto individual y no un arreglo. Si la cantidad de la venta es cero, retorna cero.
+
+En caso de empate en ventaMayor, se conserva el primer registro encontrado con el valor máximo.
+
+Las funciones no modifican los datos originales.
+
+### Verificación de resultados
+Se ejecutó el archivo src/pruebas.js mediante Node.js y se comprobó que los resultados obtenidos coinciden con las tablas de traza manuales.
+El total vendido fue de $985.000 y la venta de mayor valor corresponde al registro con ID 10, con un valor de $168.000.
+Las pruebas con el arreglo completo, un solo elemento y un arreglo vacío se ejecutaron correctamente.
+También se comprobó que la normalización de ciudades permite obtener el mismo resultado independientemente de las mayúsculas y los espacios sobrantes en la ciudad consultada.
+La venta con cantidad cero retorna un valor de 0 y no genera errores en el cálculo del ticket promedio.
+No se obtuvieron resultados NaN ni errores de ejecución en las pruebas realizadas.
