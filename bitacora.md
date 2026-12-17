@@ -217,3 +217,29 @@ No se obtuvieron resultados NaN ni errores de ejecución en las pruebas realizad
 | Primer producto por valor | Origen Huila 500 g |
 | Segundo producto por valor | Origen Sierra 500 g |
 | Tercer producto por valor | Prensa francesa |
+
+
+## MiniReto Día 1 - Parte 4
+
+### Registro de depuración
+
+#### Error 1: Ciudades duplicadas
+
+**Síntoma:** Bogotá aparece dos veces en la agrupación de ventas por ciudad.
+**Entrada que lo produce:** registros con los nombres "Bogotá" y "Bogotá ", donde el segundo contiene un espacio al final.
+**Hipótesis:** JavaScript interpreta los nombres como textos diferentes debido al espacio sobrante.
+**Prueba realizada:** se creó un arreglo con dos ventas de Bogotá, una con espacio al final y otra sin espacio. Se mostraron los nombres originales y se ejecutó la función totalPorCiudad.
+**Causa:** si los nombres no se normalizan, se utilizan claves diferentes para representar una misma ciudad.
+**Corrección:** utilizar trim() para eliminar espacios sobrantes y toLowerCase() para convertir los nombres a minúsculas antes de agrupar.
+**Resultado esperado:** un único grupo llamado bogotá con un total de 78000.
+
+#### Error 2: Ticket promedio devuelve NaN
+
+**Síntoma:** el ticket promedio devuelve NaN al consultar un día sin ventas.
+**Entrada que lo produce:** consultar la fecha 2026-09-10, que no contiene registros de ventas.
+**Hipótesis:** se está realizando una división entre cero.
+**Prueba realizada:** se filtraron las ventas de esa fecha, se mostró la cantidad de registros y se comparó una división sin validación con el resultado de ticketPromedio.
+**Causa:** al no existir ventas válidas, tanto el total vendido como el contador son iguales a cero. La operación 0 / 0 produce NaN.
+**Corrección:** validar si el contador es igual a cero antes de realizar la división. En ese caso, retornar 0.
+**Resultado esperado:** el ticket promedio de un día sin ventas es 0.
+

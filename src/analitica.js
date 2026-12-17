@@ -156,6 +156,14 @@ function totalPorCiudad(ventas) {
     }, {});
 }
 
+
+function ventasDelDia(ventas, fecha) {
+    return ventas.filter(venta => {
+        return venta.fecha === fecha;
+    });
+}
+
+
 module.exports = {
     valorVenta,
     totalVendido,
@@ -168,5 +176,6 @@ module.exports = {
     ventasPorCiudadM,
     totalPorCiudad,
     unidadesPorProducto,
-    topProductosPorValor
+    topProductosPorValor,
+    ventasDelDia
 };
