@@ -13,6 +13,40 @@ function totalVendido(ventas) {
     return total;
 }
 
+function totalVendidoM(ventas) {
+    const valores = ventas.map(venta => valorVenta(venta));
+
+    const total = valores.reduce((acumulador, valor) => {
+        return acumulador + valor;
+    }, 0);
+
+    return total;
+}
+
+function topProductosPorValor(ventas, k) {
+    const porProducto = ventas.reduce((grupos, venta) => {
+        const producto = venta.producto;
+
+        if (grupos[producto] === undefined) {
+            grupos[producto] = 0;
+        }
+
+        grupos[producto] += valorVenta(venta);
+
+        return grupos;
+    }, {});
+
+    const productos = Object.entries(porProducto);
+
+    const productosOrdenados = [...productos].sort((a, b) => {
+        return b[1] - a[1];
+    });
+
+    const topProductos = productosOrdenados.slice(0, k);
+
+    return topProductos.map(producto => producto[0]);
+}
+
 function unidadesVendidas(ventas) {
     let unidades = 0;
 
@@ -21,6 +55,30 @@ function unidadesVendidas(ventas) {
     }
 
     return unidades;
+}
+
+function unidadesVendidasM(ventas) {
+    const cantidades = ventas.map(venta => venta.cantidad);
+
+    const total = cantidades.reduce((acumulador, cantidad) => {
+        return acumulador + cantidad;
+    }, 0);
+
+    return total;
+}
+
+function unidadesPorProducto(ventas) {
+    return ventas.reduce((grupos, venta) => {
+        const producto = venta.producto;
+
+        if (grupos[producto] === undefined) {
+            grupos[producto] = 0;
+        }
+
+        grupos[producto] += venta.cantidad;
+
+        return grupos;
+    }, {});
 }
 
 function ventaMayor(ventas) {
@@ -38,6 +96,7 @@ function ventaMayor(ventas) {
 
     return mayor;
 }
+
 
 function ticketPromedio(ventas) {
     let contador = 0;
@@ -71,11 +130,43 @@ function ventasPorCiudad(ventas, ciudad) {
     return total;
 }
 
+function ventasPorCiudadM(ventas, ciudad) {
+    const ciudadBuscada = ciudad.trim().toLowerCase();
+
+    const ventasFiltradas = ventas.filter(venta => {
+        const ciudadVenta = venta.ciudad.trim().toLowerCase();
+
+        return ciudadVenta === ciudadBuscada;
+    });
+
+    return totalVendidoM(ventasFiltradas);
+}
+
+function totalPorCiudad(ventas) {
+    return ventas.reduce((grupos, venta) => {
+        const ciudad = venta.ciudad.trim().toLowerCase();
+
+        if (grupos[ciudad] === undefined) {
+            grupos[ciudad] = 0;
+        }
+
+        grupos[ciudad] += valorVenta(venta);
+
+        return grupos;
+    }, {});
+}
+
 module.exports = {
     valorVenta,
     totalVendido,
     unidadesVendidas,
     ventaMayor,
     ticketPromedio,
-    ventasPorCiudad
+    ventasPorCiudad,
+    totalVendidoM,
+    unidadesVendidasM,
+    ventasPorCiudadM,
+    totalPorCiudad,
+    unidadesPorProducto,
+    topProductosPorValor
 };

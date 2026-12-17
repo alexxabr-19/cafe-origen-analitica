@@ -1,0 +1,56 @@
+const ventas = require("./datos.js");
+
+const {
+    totalVendido,
+    totalVendidoM,
+    unidadesVendidas,
+    unidadesVendidasM,
+    ventasPorCiudad,
+    ventasPorCiudadM,
+    totalPorCiudad,
+    unidadesPorProducto,
+    topProductosPorValor
+} = require("./analitica.js");
+
+const ventasOriginales = JSON.stringify(ventas);
+
+// Comparar resultados de ciclos y métodos
+
+if (totalVendido(ventas) === totalVendidoM(ventas)) {
+    console.log("Total vendido: OK");
+} else {
+    console.log("Total vendido: DIFERENTE");
+}
+
+if (unidadesVendidas(ventas) === unidadesVendidasM(ventas)) {
+    console.log("Unidades vendidas: OK");
+} else {
+    console.log("Unidades vendidas: DIFERENTE");
+}
+
+if (ventasPorCiudad(ventas, "Medellín") === ventasPorCiudadM(ventas, "Medellín")) {
+    console.log("Ventas por ciudad: OK");
+} else {
+    console.log("Ventas por ciudad: DIFERENTE");
+}
+
+// Agrupaciones y ranking
+
+console.log("Total por ciudad:");
+console.table(totalPorCiudad(ventas));
+
+console.log("Unidades por producto:");
+console.table(unidadesPorProducto(ventas));
+
+console.log("Top 3 productos por valor:");
+console.log(topProductosPorValor(ventas, 3));
+
+
+
+if (ventasOriginales === JSON.stringify(ventas)) {
+    console.log("Arreglo original intacto: OK");
+} else {
+    console.log("Arreglo original intacto: DIFERENTE");
+}
+
+console.log("Primer ID:", ventas[0].id);

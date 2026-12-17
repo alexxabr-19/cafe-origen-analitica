@@ -152,3 +152,68 @@ Las pruebas con el arreglo completo, un solo elemento y un arreglo vacío se eje
 También se comprobó que la normalización de ciudades permite obtener el mismo resultado independientemente de las mayúsculas y los espacios sobrantes en la ciudad consultada.
 La venta con cantidad cero retorna un valor de 0 y no genera errores en el cálculo del ticket promedio.
 No se obtuvieron resultados NaN ni errores de ejecución en las pruebas realizadas.
+
+
+
+## MiniReto Día 1 - Parte 3
+
+#### 1. totalVendidoM
+
+- ¿Qué recorro? El arreglo completo de ventas.
+- ¿Qué filtro? No se aplica ningún filtro.
+- ¿Qué transformo? Cada venta en su valor monetario mediante map y valorVenta.
+- ¿Qué acumulo? El valor de todas las ventas mediante reduce, comenzando en cero.
+- ¿Cómo agrupo? No se requiere agrupación.
+
+#### 2. unidadesVendidasM
+
+- ¿Qué recorro? El arreglo completo de ventas.
+- ¿Qué filtro? No se aplica ningún filtro.
+- ¿Qué transformo? Cada registro en su cantidad de unidades mediante map.
+- ¿Qué acumulo? Las cantidades vendidas mediante reduce, comenzando en cero.
+- ¿Cómo agrupo? No se requiere agrupación.
+
+#### 3. ventasPorCiudadM
+
+- ¿Qué recorro? El arreglo de ventas.
+- ¿Qué filtro? Las ventas cuya ciudad normalizada coincide con la ciudad solicitada.
+- ¿Qué transformo? Los nombres de las ciudades a minúsculas y sin espacios sobrantes. También transformo las ventas filtradas en sus valores monetarios mediante totalVendidoM.
+- ¿Qué acumulo? El valor vendido en la ciudad seleccionada.
+- ¿Cómo agrupo? No se requiere agrupación, porque se consulta una sola ciudad.
+
+#### 4. totalPorCiudad
+
+- ¿Qué recorro? Todas las ventas mediante reduce.
+- ¿Qué filtro? No se excluye ningún registro.
+- ¿Qué transformo? Los nombres de las ciudades mediante trim y toLowerCase.
+- ¿Qué acumulo? El valor monetario de las ventas de cada ciudad.
+- ¿Cómo agrupo? Utilizo un objeto como diccionario, donde cada clave representa una ciudad normalizada y cada valor representa su total vendido.
+
+#### 5. unidadesPorProducto
+
+- ¿Qué recorro? Todas las ventas mediante reduce.
+- ¿Qué filtro? No se aplica ningún filtro.
+- ¿Qué transformo? No se modifican los nombres de los productos.
+- ¿Qué acumulo? Las cantidades vendidas de cada producto.
+- ¿Cómo agrupo? Utilizo el nombre del producto como clave de un objeto y acumulo las unidades correspondientes.
+
+#### 6. topProductosPorValor
+
+- ¿Qué recorro? Todas las ventas y posteriormente los productos agrupados.
+- ¿Qué filtro? No se filtran ventas. Se seleccionan los primeros k productos mediante slice después de ordenar.
+- ¿Qué transformo? Cada venta en su valor monetario. Después convierto el objeto agrupado en un arreglo mediante Object.entries y extraigo los nombres mediante map.
+- ¿Qué acumulo? El valor monetario generado por cada producto.
+- ¿Cómo agrupo? Utilizo el nombre del producto como clave de un objeto y acumulo su valor vendido mediante reduce.
+
+
+### Resultados obtenidos
+
+| Indicador | Resultado |
+|---|---|
+| Total vendido | 985000 |
+| Unidades vendidas | 21 |
+| Ventas en Medellín | 356000 |
+| Cantidad de ciudades agrupadas | 4 |
+| Primer producto por valor | Origen Huila 500 g |
+| Segundo producto por valor | Origen Sierra 500 g |
+| Tercer producto por valor | Prensa francesa |
