@@ -1,3 +1,4 @@
+const generarVentas = require("./generador.js");
 const ventas = require("./datos.js");
 
 const {
@@ -9,7 +10,9 @@ const {
     ventasPorCiudadM,
     totalPorCiudad,
     unidadesPorProducto,
-    topProductosPorValor
+    topProductosPorValor,
+    totalCiudadCadena,
+    totalCiudadUnaPasada
 } = require("./analitica.js");
 
 const ventasOriginales = JSON.stringify(ventas);
@@ -54,3 +57,25 @@ if (ventasOriginales === JSON.stringify(ventas)) {
 }
 
 console.log("Primer ID:", ventas[0].id);
+
+console.log("\nCOMPARACIÓN DE COMPLEJIDAD ESPACIAL");
+
+const ventasGeneradas = generarVentas(10000);
+
+const resultadoCadena = totalCiudadCadena(
+    ventasGeneradas, "Medellín"
+);
+
+const resultadoUnaPasada = totalCiudadUnaPasada(
+    ventasGeneradas, "Medellín"
+);
+
+console.log("Cantidad de ventas:", ventasGeneradas.length);
+console.log("Resultado cadena:", resultadoCadena);
+console.log("Resultado una pasada:", resultadoUnaPasada);
+
+if (resultadoCadena === resultadoUnaPasada) {
+    console.log("Comparación: OK");
+} else {
+    console.log("Comparación: DIFERENTE");
+}

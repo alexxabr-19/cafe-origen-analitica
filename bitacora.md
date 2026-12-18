@@ -364,3 +364,100 @@ El reporte de clientes recurrentes funciona correctamente con pocas ventas, pero
 Esto sucede porque el sistema compara cada venta con todas las siguientes, realizando una gran cantidad de trabajo repetitivo.
 Con 100000 ventas, el reporte tardó 1 minuto y 46.606 segundos. Según esta medición, procesar un millón de ventas podría tardar aproximadamente tres horas.
 Ante el crecimiento comercial esperado de Café Origen, será necesario mejorar la forma en que el sistema identifica a los clientes recurrentes para reducir los tiempos de espera y garantizar un mejor rendimiento.
+
+
+## MiniReto Día 2 - Parte 7
+
+### Objetivo
+
+Analizar la complejidad espacial de las funciones del motor y comparar una cadena de métodos de arreglo con una solución de recorrido único.
+
+### Comparación de las funciones
+
+Se implementaron dos versiones para calcular el total vendido en una ciudad: totalCiudadCadena y totalCiudadUnaPasada.
+
+| Característica | totalCiudadCadena | totalCiudadUnaPasada |
+|---|---|---|
+| Recorridos de arreglos | 4 | 1 |
+| Arreglos intermedios | 3 | 0 |
+| Complejidad temporal | O(n) | O(n) |
+| Complejidad espacial | O(n) | O(1) |
+| Modifica los datos originales | No | No |
+
+### Análisis de complejidad temporal
+
+La función totalCiudadCadena utiliza map, filter, map y reduce.
+El primer map normaliza las ciudades, filter selecciona las ventas correspondientes a la ciudad consultada, el segundo map calcula el valor de cada venta y reduce suma los valores.
+Los cuatro recorridos son consecutivos y no están anidados.
+En el peor caso, cuando todas las ventas coinciden con la ciudad buscada, se realizan 4n visitas a elementos.
+Al eliminar las constantes, O(4n) se simplifica a O(n).
+La función totalCiudadUnaPasada realiza todas las operaciones mediante un solo ciclo for...of, por lo que también tiene una complejidad temporal O(n).
+
+### Análisis de complejidad espacial
+
+La versión encadenada crea tres arreglos intermedios y una copia de cada objeto de venta durante el primer map. La memoria adicional crece proporcionalmente a la cantidad de ventas, por lo que su complejidad espacial es O(n).
+La versión de una pasada utiliza únicamente variables y un acumulador, sin crear arreglos intermedios. Su complejidad espacial auxiliar es O(1).
+
+### Clasificación espacial del motor
+
+Se analiza la memoria adicional utilizada por cada función, incluyendo las estructuras nuevas que devuelve, pero sin contar los datos originales recibidos.
+
+| Función | Complejidad espacial | Justificación |
+|---|---|---|
+| valorVenta | O(1) | Utiliza una variable para calcular el valor. |
+| totalVendido | O(1) | Utiliza un acumulador. |
+| totalVendidoM | O(n) | Crea un arreglo de valores mediante map. |
+| unidadesVendidas | O(1) | Utiliza un acumulador. |
+| unidadesVendidasM | O(n) | Crea un arreglo de cantidades. |
+| ventaMayor | O(1) | Guarda una referencia a la venta mayor. |
+| ticketPromedio | O(1) | Utiliza variables y acumuladores. |
+| ventasPorCiudad | O(1) | Utiliza variables y un acumulador. |
+| ventasPorCiudadM | O(n) | Crea arreglos mediante filter y map. |
+| totalPorCiudad | O(c) | Crea un objeto con las ciudades distintas. |
+| unidadesPorProducto | O(p) | Crea un objeto con los productos distintos. |
+| topProductosPorValor | O(p) | Crea agrupaciones y arreglos de productos. |
+| ventasDelDia | O(n) | Crea un arreglo de ventas filtradas. |
+| totalVendidoI | O(1) | Utiliza un acumulador y un contador. |
+| ventaMayorI | O(1) | Utiliza variables y un contador. |
+| totalPorCiudadI | O(c) | Crea un objeto agrupado por ciudad. |
+| primeraVenta | O(1) | Accede directamente al primer registro. |
+| clientesRecurrentes | O(n) | Guarda los clientes recurrentes encontrados. |
+| totalCiudadCadena | O(n) | Crea tres arreglos intermedios. |
+| totalCiudadUnaPasada | O(1) | Utiliza variables y un acumulador. |
+| generarVentas | O(n) | Crea un arreglo con n ventas. |
+
+### Consideraciones sobre las agrupaciones
+
+La variable c representa la cantidad de ciudades diferentes y p representa la cantidad de productos diferentes.
+En los datos generados existen cuatro ciudades y cinco productos, por lo que las funciones de agrupación utilizan espacio constante respecto a la cantidad de ventas.
+Si la cantidad de ciudades o productos diferentes crece proporcionalmente a las ventas, estas funciones pueden alcanzar una complejidad espacial O(n) en el peor caso.
+
+
+### Verificación de resultados
+
+Se ejecutó el archivo src/verificar.js dos veces, utilizando el generador de datos con 10000 ventas y consultando la ciudad de Medellín.
+
+| Ejecución | Cantidad de ventas | totalCiudadCadena | totalCiudadUnaPasada | Comparación |
+|---|---:|---:|---:|---|
+| 1 | 10000 | 489431000 | 489431000 | OK |
+| 2 | 10000 | 490635000 | 490635000 | OK |
+
+En ambas ejecuciones, las funciones devolvieron exactamente el mismo resultado.
+
+Los valores cambiaron entre ejecuciones debido a que el generador utiliza datos aleatorios. Sin embargo, dentro de cada ejecución se utilizó el mismo arreglo para ambas funciones.
+
+Se comprobó que la versión de una pasada permite obtener el mismo resultado que la cadena de métodos sin necesidad de crear arreglos intermedios.
+
+### Conclusión
+
+Dos algoritmos pueden tener la misma complejidad temporal y utilizar diferentes cantidades de memoria adicional.
+En este caso, ambas funciones tienen una complejidad temporal O(n), pero la cadena de métodos tiene una complejidad espacial O(n), mientras que la versión de una pasada tiene una complejidad espacial O(1).
+Por esta razón, la versión de una pasada es más conveniente para un servidor con memoria limitada.
+
+### Decisión final
+
+Se selecciona totalCiudadUnaPasada como la versión preferida para calcular las ventas por ciudad.
+Aunque ambas funciones tienen una complejidad temporal O(n), la versión de una pasada realiza menos recorridos y no crea arreglos intermedios.
+La cadena de métodos es legible, pero la versión con for...of también es fácil de comprender y utiliza menos memoria adicional.
+Debido a que el servidor del marketplace tendrá memoria limitada, se prioriza el uso eficiente de los recursos.
+Se conservan ambas implementaciones como evidencia de la comparación realizada.
