@@ -728,3 +728,58 @@ Los punteros se encuentran y termina el ciclo. La mejor suma encontrada es 97000
 Cuando k es fijo, la fuerza bruta también es O(n), pero realiza más operaciones.
 
 En parMasCercano, el ordenamiento cuesta O(n log n) y la búsqueda con dos punteros cuesta O(n). Si los precios ya estuvieran ordenados y no fuera necesario ordenarlos nuevamente, la búsqueda sería lineal.
+
+
+## MiniReto Día 3 - Parte 12
+
+### Integración del motor v1.0
+
+Se actualizaron las secciones del reporte y se integraron las funciones optimizadas de clientes recurrentes, productos estrella, combos de regalo, cliente para cupón, mejor semana y productos por presupuesto.
+
+Se utilizó process.argv para permitir la ejecución del reporte con los datos originales o con una cantidad de ventas generadas.
+
+### Pruebas del reporte final
+
+| Cantidad de ventas | Tiempo | Resultado |
+|---:|---:|---|
+| 12 | 49.412 ms | Correcto |
+| 10000 | 72.539 ms | Correcto |
+| 100000 | 279.635 ms | Correcto |
+
+El comando completo con 100000 ventas tardó 0.3208699 segundos, incluyendo la generación de datos.
+
+### Comparación de versiones
+
+| Cantidad de ventas | v0.1 | v1.0 |
+|---:|---:|---:|
+| 10000 | 56.285 ms | 32.906 ms |
+| 100000 | 64.712 ms | 161.862 ms |
+
+Se utilizaron los mismos datos para ambas versiones. La v1.0 realiza más análisis y mantiene un tiempo de ejecución inferior a cinco segundos.
+
+Se actualizaron README.md y RENDIMIENTO.md con la documentación del producto y las mediciones realizadas.
+
+## Resumen de los 12 MiniRetos
+
+| MiniReto | Qué construí | Estrategia aplicada |
+|---|---|---|
+| 1 | Repositorio y arreglo de ventas. | Organización de datos mediante objetos. |
+| 2 | Indicadores básicos de ventas. | Ciclos, acumuladores y validación de arreglos vacíos. |
+| 3 | Agrupaciones y rankings. | Métodos de arreglos, normalización y ordenamiento. |
+| 4 | Reporte v0.1. | Integración de funciones y depuración de errores. |
+| 5 | Generador de ventas y medición de operaciones. | Conteo de operaciones y análisis de complejidad. |
+| 6 | Análisis de clientes recurrentes. | Medición de tiempos e identificación del problema de los ciclos anidados. |
+| 7 | Optimización de ventas por ciudad. | Un solo recorrido para evitar arreglos intermedios. |
+| 8 | Informe de rendimiento v0.2. | Comparación de tiempos, memoria y proyección de crecimiento. |
+| 9 | Clientes recurrentes optimizados. | Uso de Set y Map para evitar ciclos anidados. |
+| 10 | Combos de regalo y análisis de frecuencias. | Búsqueda de complementos y conteo con Map. |
+| 11 | Mejor semana y productos por presupuesto. | Ventana deslizante y dos punteros. |
+| 12 | Motor de analítica v1.0. | Integración de módulos, medición y documentación. |
+
+### Observación sobre los commits
+Los cambios de los MiniRetos 8 y 9 quedaron en un mismo commit porque olvidé realizar el commit del reto 8 antes de continuar con el siguiente. Ambos retos están incluidos en el repositorio.
+
+### Reflexión final
+Durante este proyecto aprendí que un algoritmo no solo debe funcionar correctamente, sino que también debe aprovechar los recursos disponibles.
+Aprendí a identificar problemas de rendimiento, comparar diferentes soluciones y elegir estructuras de datos adecuadas para cada problema.
+El motor final permite procesar 100000 ventas en menos de un segundo en las pruebas realizadas y responder diferentes preguntas comerciales mediante un solo comando.

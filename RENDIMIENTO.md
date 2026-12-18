@@ -268,3 +268,62 @@ La propuesta supone un acceso promedio constante a las propiedades del diccionar
 Se utilizaría memoria adicional para almacenar la información de los clientes, pero se reduciría considerablemente el trabajo necesario.
 
 La optimización no se implementa en esta versión, ya que corresponde a la siguiente etapa del proyecto.
+
+
+## Comparación de rendimiento v0.1 vs. v1.0
+
+Para realizar la comparación se recuperó la versión v0.1 desde el commit `87e3ca6` utilizando `git worktree`.
+
+Se generó un arreglo de ventas para cada tamaño y se utilizaron los mismos datos en ambas versiones. La medición incluye la carga y ejecución de cada reporte, pero no la generación de las ventas.
+
+| Cantidad de ventas | v0.1 | v1.0 |
+|---:|---:|---:|
+| 10000 | 56.285 ms | 32.906 ms |
+| 100000 | 64.712 ms | 161.862 ms |
+
+Los indicadores básicos coincidieron en ambas versiones.
+
+Con 10000 ventas, la v1.0 tardó menos en esta ejecución. Con 100000 ventas, la v1.0 tardó más porque incluye nuevos análisis que no estaban presentes en la v0.1.
+
+Los tiempos pueden variar entre ejecuciones, por lo que esta comparación no demuestra que una versión sea siempre más rápida que la otra.
+
+## Rendimiento del reporte final
+
+| Cantidad de ventas | Tiempo |
+|---:|---:|
+| 12 | 49.412 ms |
+| 10000 | 72.539 ms |
+| 100000 | 279.635 ms |
+
+Estos tiempos corresponden a la ejecución independiente del reporte v1.0, sin incluir la generación de ventas.
+
+## Nuevas funciones y complejidades
+
+| Función | Tiempo | Espacio |
+|---|---|---|
+| clientesRecurrentesSet | O(n) | O(n) |
+| comprasPorCliente | O(n) | O(n) |
+| clientesRecurrentesMap | O(n) | O(n) |
+| comboRegalo | O(n²) | O(1) |
+| comboRegaloMap | O(n) | O(n) |
+| productoEstrellaPorCiudad | O(n) | O(n) |
+| primerClienteUnico | O(n) | O(n) |
+| mejorSemanaBruta | O(n × k) | O(1) |
+| mejorSemana | O(n) | O(1) |
+| parMasCercano | O(n log n) | O(n) |
+
+Las complejidades temporales de Set y Map consideran operaciones de búsqueda e inserción de costo promedio constante.
+
+Las versiones por fuerza bruta se conservan para realizar pruebas y comparaciones, pero no se utilizan en el reporte final.
+
+## Estrategias de optimización
+
+- Set y Map: evitar ciclos anidados para identificar clientes recurrentes.
+- Búsqueda de complementos: encontrar combos de regalo con un solo recorrido.
+- Conteo de frecuencias: identificar productos estrella y clientes con una sola compra.
+- Ventana deslizante: reutilizar las sumas anteriores para encontrar la mejor semana.
+- Dos punteros: encontrar la mejor combinación de productos sin superar un presupuesto.
+
+## Conclusión
+
+La versión v1.0 conserva los indicadores básicos e integra nuevos análisis comerciales mediante algoritmos optimizados. El reporte procesa 100000 ventas en menos de un segundo en las mediciones realizadas, sin incluir la generación de datos.
