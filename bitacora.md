@@ -632,3 +632,99 @@ Resultado obtenido: C04.
 | primerClienteUnico | O(n) | O(n) | Realiza dos recorridos y guarda las compras por cliente. |
 
 Las complejidades temporales de las funciones con Map consideran que las búsquedas e inserciones tienen un costo promedio constante. La memoria se clasifica según el peor caso.
+
+
+## MiniReto Día 3 - Parte 11
+
+### Ventana deslizante
+
+La fuerza bruta suma cada grupo de k días desde cero. La ventana deslizante aprovecha el total anterior, restando el día que sale y sumando el que entra.
+
+**Primeras tres posiciones de la ventana:**
+
+```text
+Días:      1    2    3    4    5    6    7    8    9
+
+Ventana 1:
+         [320  410  280  390  510  620  700] 300  290
+
+Ventana 2:
+          320 [410  280  390  510  620  700  300] 290
+
+Ventana 3:
+          320  410 [280  390  510  620  700  300  290]
+```
+
+- Ventana 1: 3230.
+- Ventana 2: 3230 - 320 + 300 = 3210.
+- Ventana 3: 3210 - 410 + 290 = 3090.
+
+### Comparación de resultados
+
+| Cantidad de días | Fuerza bruta | Ventana deslizante | Resultado |
+|---:|---|---|---|
+| 30 | Inicio: 24, total: 3670 | Inicio: 24, total: 3670 | OK |
+| 100000 | Inicio: 46109, total: 6442 | Inicio: 46109, total: 6442 | OK |
+
+La mejor semana de septiembre fue del día 24 al 30, con un total de $3670000.
+
+### Comparación de tiempos
+
+| Cantidad de días | Fuerza bruta | Ventana deslizante |
+|---:|---:|---:|
+| 100000 | 6.722 ms | 2.709 ms |
+
+La ventana deslizante redujo el tiempo de ejecución aproximadamente un 59.7 % en esta prueba.
+
+### Dos punteros
+Se ordenan los productos por precio y se ubica un puntero en cada extremo del arreglo.
+
+Si la suma supera el presupuesto, se mueve el puntero derecho. Si la suma está dentro del presupuesto, se compara con la mejor suma guardada y se mueve el puntero izquierdo. Si la suma es exacta, termina la búsqueda.
+
+**Traza para un presupuesto de 100000:**
+
+Precios ordenados: [18000, 26000, 35000, 42000, 45000, 79000, 95000, 120000].
+
+| Izquierda | Derecha | Suma | Acción |
+|---:|---:|---:|---|
+| 18000 | 120000 | 138000 | Supera el presupuesto. Mover derecha. |
+| 18000 | 95000 | 113000 | Supera el presupuesto. Mover derecha. |
+| 18000 | 79000 | 97000 | Guardar combinación y mover izquierda. |
+| 26000 | 79000 | 105000 | Supera el presupuesto. Mover derecha. |
+| 26000 | 45000 | 71000 | No mejora la suma. Mover izquierda. |
+| 35000 | 45000 | 80000 | No mejora la suma. Mover izquierda. |
+| 42000 | 45000 | 87000 | No mejora la suma. Mover izquierda. |
+
+Los punteros se encuentran y termina el ciclo. La mejor suma encontrada es 97000.
+
+### Pruebas de presupuesto
+
+| Presupuesto | Productos | Total |
+|---:|---|---:|
+| 100000 | Filtros de papel x100 y Origen Huila 1 kg | 97000 |
+| 140000 | Origen Sierra 500 g y Prensa francesa | 140000 |
+| 40000 | null | Sin solución |
+
+### Casos borde
+
+| Caso | Resultado |
+|---|---|
+| k mayor que la cantidad de días | null |
+| Arreglo de días vacío | null |
+| k igual a cero | null |
+| Empate entre ventanas | Se conserva la primera |
+| Catálogo vacío | null |
+| Catálogo con un solo producto | null |
+| Presupuesto insuficiente | null |
+
+### Complejidad
+
+| Función | Tiempo | Espacio | Justificación |
+|---|---|---|---|
+| mejorSemanaBruta | O(n × k) | O(1) | Suma nuevamente los k días de cada ventana. |
+| mejorSemana | O(n) | O(1) | Calcula la primera ventana y actualiza el total con una suma y una resta. |
+| parMasCercano | O(n log n) | O(n) | Ordena una copia del catálogo y realiza un recorrido con dos punteros. |
+
+Cuando k es fijo, la fuerza bruta también es O(n), pero realiza más operaciones.
+
+En parMasCercano, el ordenamiento cuesta O(n log n) y la búsqueda con dos punteros cuesta O(n). Si los precios ya estuvieran ordenados y no fuera necesario ordenarlos nuevamente, la búsqueda sería lineal.

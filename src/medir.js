@@ -22,7 +22,9 @@ const {
     totalCiudadCadena,
     totalCiudadUnaPasada,
     clientesRecurrentesSet,
-    clientesRecurrentesMap
+    clientesRecurrentesMap,
+    mejorSemanaBruta,
+    mejorSemana
 } = require("./analitica.js");
 
 const tamanos = [100, 1000, 10000, 100000];
@@ -170,3 +172,19 @@ for (const n of tamanosOptimizacion) {
     clientesRecurrentesMap(ventas);
     console.timeEnd("Map");
 }
+
+console.log("\nRENDIMIENTO DE VENTANA DESLIZANTE");
+
+const diasPrueba = [];
+
+for (let i = 0; i < 100000; i++) {
+    diasPrueba.push(Math.floor(Math.random() * 1000) + 1);
+}
+
+console.time("Fuerza bruta");
+mejorSemanaBruta(diasPrueba, 7);
+console.timeEnd("Fuerza bruta");
+
+console.time("Ventana deslizante");
+mejorSemana(diasPrueba, 7);
+console.timeEnd("Ventana deslizante");

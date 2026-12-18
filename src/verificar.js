@@ -1,6 +1,7 @@
 const generarVentas = require("./generador.js");
 const ventas = require("./datos.js");
 const catalogo = require("./catalogo.js");
+const ventasDiarias = require("./ventasDiarias.js");
 
 const {
     totalVendido,
@@ -21,7 +22,10 @@ const {
     comboRegalo,
     comboRegaloMap,
     productoEstrellaPorCiudad,
-    primerClienteUnico
+    primerClienteUnico,
+    mejorSemanaBruta,
+    mejorSemana,
+    parMasCercano
 } = require("./analitica.js");
 
 const ventasOriginales = JSON.stringify(ventas);
@@ -177,3 +181,55 @@ console.log("Empate de productos:", productoEstrellaPorCiudad([
 console.log("Un solo producto:", comboRegaloMap([
     { producto: "Café", precio: 45000 }
 ], 90000));
+
+console.log("\nMEJOR SEMANA");
+
+function compararSemanas(dias, k) {
+    const bruta = mejorSemanaBruta(dias, k);
+    const optimizada = mejorSemana(dias, k);
+
+    console.log("Cantidad de días:", dias.length);
+    console.log("Fuerza bruta:", bruta);
+    console.log("Ventana deslizante:", optimizada);
+
+    if (JSON.stringify(bruta) === JSON.stringify(optimizada)) {
+        console.log("Comparación: OK");
+    } else {
+        console.log("Comparación: DIFERENTE");
+    }
+}
+
+compararSemanas(ventasDiarias, 7);
+
+const diasGenerados = [];
+
+for (let i = 0; i < 100000; i++) {
+    diasGenerados.push(Math.floor(Math.random() * 1000) + 1);
+}
+
+compararSemanas(diasGenerados, 7);
+
+console.log("\nPARES POR PRESUPUESTO");
+
+const presupuestos = [100000, 140000, 40000];
+
+for (const presupuesto of presupuestos) {
+    const par = parMasCercano(catalogo, presupuesto);
+
+    console.log("Presupuesto:", presupuesto);
+    console.log("Productos:", par);
+
+    if (par !== null) {
+        console.log("Total:", par[0].precio + par[1].precio);
+    }
+}
+
+console.log("\nCASOS BORDE");
+
+compararSemanas([100, 200, 300], 7);
+compararSemanas([], 7);
+compararSemanas([100, 200, 300], 0);
+compararSemanas([100, 200, 100], 2);
+
+console.log("Catálogo vacío:", parMasCercano([], 100000));
+console.log("Un producto:", parMasCercano([catalogo[0]], 100000));

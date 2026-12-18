@@ -404,6 +404,93 @@ function primerClienteUnico(ventas) {
     return null;
 }
 
+function mejorSemanaBruta(dias, k) {
+    if (k <= 0 || k > dias.length) {
+        return null;
+    }
+
+    let mayorTotal = -Infinity;
+    let inicio = 0;
+
+    for (let i = 0; i <= dias.length - k; i++) {
+        let total = 0;
+
+        for (let j = i; j < i + k; j++) {
+            total += dias[j];
+        }
+
+        if (total > mayorTotal) {
+            mayorTotal = total;
+            inicio = i + 1;
+        }
+    }
+
+    return { inicio: inicio, total: mayorTotal };
+}
+
+function mejorSemana(dias, k) {
+    if (k <= 0 || k > dias.length) {
+        return null;
+    }
+
+    let total = 0;
+
+    for (let i = 0; i < k; i++) {
+        total += dias[i];
+    }
+
+    let mayorTotal = total;
+    let inicio = 1;
+
+    for (let i = k; i < dias.length; i++) {
+        total = total + dias[i] - dias[i - k];
+
+        if (total > mayorTotal) {
+            mayorTotal = total;
+            inicio = i - k + 2;
+        }
+    }
+
+    return { inicio: inicio, total: mayorTotal };
+}
+
+function parMasCercano(precios, presupuesto) {
+    const ordenados = [...precios].sort((a, b) => {
+        return a.precio - b.precio;
+    });
+
+    let izquierda = 0;
+    let derecha = ordenados.length - 1;
+
+    let mejorPar = null;
+    let mejorSuma = 0;
+
+    while (izquierda < derecha) {
+        const suma = ordenados[izquierda].precio +
+            ordenados[derecha].precio;
+
+        if (suma > presupuesto) {
+            derecha--;
+        } else {
+            if (mejorPar === null || suma > mejorSuma) {
+                mejorSuma = suma;
+                mejorPar = [
+                    ordenados[izquierda],
+                    ordenados[derecha]
+                ];
+            }
+
+            if (suma === presupuesto) {
+                return mejorPar;
+            }
+
+            izquierda++;
+        }
+    }
+
+    return mejorPar;
+}
+
 module.exports = {
     valorVenta,
     totalVendido,
@@ -431,5 +518,8 @@ module.exports = {
     comboRegalo,
     comboRegaloMap,
     productoEstrellaPorCiudad,
-    primerClienteUnico
+    primerClienteUnico,
+    mejorSemanaBruta,
+    mejorSemana,
+    parMasCercano
 };
