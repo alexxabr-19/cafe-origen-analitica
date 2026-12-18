@@ -1,5 +1,6 @@
 const generarVentas = require("./generador.js");
 const ventas = require("./datos.js");
+const catalogo = require("./catalogo.js");
 
 const {
     totalVendido,
@@ -16,7 +17,11 @@ const {
     clientesRecurrentes,
     clientesRecurrentesSet,
     clientesRecurrentesMap,
-    comprasPorCliente
+    comprasPorCliente,
+    comboRegalo,
+    comboRegaloMap,
+    productoEstrellaPorCiudad,
+    primerClienteUnico
 } = require("./analitica.js");
 
 const ventasOriginales = JSON.stringify(ventas);
@@ -134,3 +139,41 @@ const clientesUnicos = new Set(
 );
 
 console.log("Clientes únicos:", clientesUnicos.size);
+
+console.log("\nCOMBOS REGALO");
+
+const valores = [87000, 61000, 10000];
+
+for (const valor of valores) {
+    console.log("\nValor:", valor);
+    console.log("Fuerza bruta:", comboRegalo(catalogo, valor));
+    console.log("Map:", comboRegaloMap(catalogo, valor));
+}
+
+console.log("\nPRODUCTO ESTRELLA POR CIUDAD");
+console.log(productoEstrellaPorCiudad(ventas));
+
+console.log("\nPRIMER CLIENTE ÚNICO");
+console.log(primerClienteUnico(ventas));
+
+console.log("\nCASOS BORDE");
+
+console.log("Catálogo vacío:", comboRegalo([], 87000));
+console.log("Catálogo vacío Map:", comboRegaloMap([], 87000));
+
+console.log("Ventas vacías:", productoEstrellaPorCiudad([]));
+console.log("Cliente único vacío:", primerClienteUnico([]));
+
+console.log("Sin clientes únicos:", primerClienteUnico([
+    { cliente: "C01" },
+    { cliente: "C01" }
+]));
+
+console.log("Empate de productos:", productoEstrellaPorCiudad([
+    { ciudad: "Medellín", producto: "Café" },
+    { ciudad: "Medellín", producto: "Taza" }
+]));
+
+console.log("Un solo producto:", comboRegaloMap([
+    { producto: "Café", precio: 45000 }
+], 90000));

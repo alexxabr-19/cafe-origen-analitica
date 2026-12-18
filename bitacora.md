@@ -567,3 +567,68 @@ Ambas versiones optimizadas cumplen el requisito de procesar 100000 ventas en me
 Las nuevas funciones utilizan memoria adicional para guardar los clientes vistos o la cantidad de compras de cada uno.
 Su complejidad espacial es O(n) en el peor caso, pero su complejidad temporal esperada es O(n).
 Se utiliza más memoria para evitar comparaciones repetidas y reducir el tiempo de ejecución. Considero que este intercambio es conveniente porque permite procesar grandes cantidades de ventas sin generar tiempos de espera elevados.
+
+
+
+## MiniReto Día 3 - Parte 10
+
+### Combo regalo
+La solución por fuerza bruta compara todos los pares de productos. La versión optimizada utiliza un Map para guardar los precios vistos y buscar el complemento de cada producto sin repetir recorridos.
+
+**Traza para 87000:**
+
+| Producto | Precio | Complemento | Precios guardados antes de buscar | ¿Encontrado? |
+|---|---:|---:|---|---|
+| Nariño 250 g | 26000 | 61000 | Ninguno | No |
+| Huila 500 g | 42000 | 45000 | 26000 | No |
+| Sierra 500 g | 45000 | 42000 | 26000, 42000 | Sí |
+
+Resultado: Origen Huila 500 g y Origen Sierra 500 g.
+
+### Pruebas de combos
+
+| Valor | Fuerza bruta | Map |
+|---:|---|---|
+| 87000 | Huila 500 g y Sierra 500 g | Huila 500 g y Sierra 500 g |
+| 61000 | Nariño 250 g y Taza de cerámica | Nariño 250 g y Taza de cerámica |
+| 10000 | null | null |
+
+### Producto estrella por ciudad
+
+Se utilizó un Map por ciudad para contar las apariciones de cada producto.
+
+| Ciudad | Producto estrella |
+|---|---|
+| Medellín | Origen Huila 500 g |
+| Bogotá | Origen Nariño 250 g |
+| Cali | Prensa francesa |
+| Pereira | Origen Huila 500 g |
+
+En caso de empate, se selecciona el producto que apareció primero en las ventas de la ciudad.
+
+### Primer cliente único
+
+Se cuentan las compras de cada cliente mediante un Map y después se recorren las ventas hasta encontrar un cliente con una sola compra.
+Resultado obtenido: C04.
+
+### Casos borde
+
+| Caso | Resultado obtenido |
+|---|---|
+| Catálogo vacío | null |
+| Ventas vacías para producto estrella | Map vacío |
+| Ventas vacías para cliente único | null |
+| Sin clientes únicos | null |
+| Empate entre Café y Taza | Café |
+| Catálogo con un solo producto | null |
+
+### Complejidad
+
+| Función | Tiempo | Espacio | Justificación |
+|---|---|---|---|
+| comboRegalo | O(n²) | O(1) | Compara los pares mediante dos ciclos anidados. |
+| comboRegaloMap | O(n) | O(n) | Recorre el catálogo una vez y guarda los precios vistos. |
+| productoEstrellaPorCiudad | O(n) | O(n) | Cuenta las apariciones y recorre los productos agrupados. |
+| primerClienteUnico | O(n) | O(n) | Realiza dos recorridos y guarda las compras por cliente. |
+
+Las complejidades temporales de las funciones con Map consideran que las búsquedas e inserciones tienen un costo promedio constante. La memoria se clasifica según el peor caso.

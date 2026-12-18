@@ -268,18 +268,3 @@ La propuesta supone un acceso promedio constante a las propiedades del diccionar
 Se utilizaría memoria adicional para almacenar la información de los clientes, pero se reduciría considerablemente el trabajo necesario.
 
 La optimización no se implementa en esta versión, ya que corresponde a la siguiente etapa del proyecto.
-
-## 8. Conclusión
-
-El motor de Café Origen Analítica v0.2 permite realizar análisis de ventas y generar reportes comerciales.
-
-La mayoría de las funciones presentan una complejidad temporal lineal y pueden procesar grandes cantidades de registros con un crecimiento proporcional del trabajo.
-
-Sin embargo, se identificaron dos aspectos importantes:
-
-- Las cadenas de métodos pueden crear estructuras intermedias que aumentan el consumo de memoria.
-- La función clientesRecurrentes presenta un crecimiento cuadrático que afecta considerablemente el rendimiento con grandes volúmenes de ventas.
-
-La prioridad para la siguiente versión será optimizar la identificación de clientes recurrentes mediante una estructura que permita almacenar y consultar la información sin realizar comparaciones repetitivas.
-
-Los resultados y las recomendaciones de este informe se fundamentan en el análisis del código y las mediciones realizadas durante los MiniRetos 5, 6 y 7.
