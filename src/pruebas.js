@@ -9,7 +9,8 @@ const {
     ticketPromedio,
     ventasPorCiudad,
     totalPorCiudad,
-    ventasDelDia
+    ventasDelDia,
+    clientesRecurrentes
 } = require("./analitica.js");
 
 const unaVenta = [ventas[0]];
@@ -71,3 +72,6 @@ const diaSinVentas = ventasDelDia(ventas, "2026-09-10");
 console.log("Cantidad de ventas:", diaSinVentas.length);
 console.log("Resultado sin validación:", totalVendido(diaSinVentas) / diaSinVentas.length);
 console.log("Resultado corregido:", ticketPromedio(diaSinVentas));
+
+console.log("\nClientes recurrentes:");
+console.log(clientesRecurrentes(ventas));

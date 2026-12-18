@@ -243,3 +243,124 @@ No se obtuvieron resultados NaN ni errores de ejecución en las pruebas realizad
 **Corrección:** validar si el contador es igual a cero antes de realizar la división. En ese caso, retornar 0.
 **Resultado esperado:** el ticket promedio de un día sin ventas es 0.
 
+
+## MiniReto Día 2 - Parte 6
+
+### Objetivo
+
+Analizar la complejidad de la función clientesRecurrentes, medir su tiempo de ejecución y estimar su comportamiento con grandes cantidades de ventas.
+
+### Tabla de traza: clientesRecurrentes
+
+Arreglo de clientes utilizado: C01, C02, C01, C03, C02.
+
+| i | j | Cliente i | Cliente j | ¿Coinciden? | Recurrentes |
+|---|---|---|---|---|---|
+| 0 | 1 | C01 | C02 | No | [] |
+| 0 | 2 | C01 | C01 | Sí | [C01] |
+| 0 | 3 | C01 | C03 | No | [C01] |
+| 0 | 4 | C01 | C02 | No | [C01] |
+| 1 | 2 | C02 | C01 | No | [C01] |
+| 1 | 3 | C02 | C03 | No | [C01] |
+| 1 | 4 | C02 | C02 | Sí | [C01, C02] |
+| 2 | 3 | C01 | C03 | No | [C01, C02] |
+| 2 | 4 | C01 | C02 | No | [C01, C02] |
+| 3 | 4 | C03 | C02 | No | [C01, C02] |
+
+Resultado de la traza: 10 comparaciones entre clientes.
+
+### Generalización
+
+El primer ciclo selecciona cada venta y el segundo la compara con todas las ventas siguientes.
+La cantidad de comparaciones se calcula mediante la fórmula n × (n - 1) / 2.
+Los ciclos anidados presentan un crecimiento cuadrático O(n²).
+
+### Predicción antes de medir
+
+Se espera que, al duplicar la cantidad de ventas, el número de comparaciones entre clientes aumente aproximadamente cuatro veces.
+Por esta razón, se espera que el tiempo de ejecución también aumente aproximadamente cuatro veces, aunque puede variar debido al equipo, las condiciones de ejecución y el costo adicional del método includes.
+
+
+### Verificación con los datos originales
+Se ejecutó la función clientesRecurrentes con los 12 registros originales y se obtuvo el siguiente resultado:
+
+[C01, C02, C03]
+El resultado coincide con los clientes recurrentes esperados.
+
+### Resultados de las mediciones
+
+Se utilizó el generador de ventas del MiniReto 5 y se midió el tiempo de ejecución mediante console.time y console.timeEnd.
+
+| Cantidad de ventas | Comparaciones entre clientes | Tiempo (ms) | Factor de crecimiento |
+|---|---:|---:|---:|
+| 1000 | 499500 | 7.201 | — |
+| 2000 | 1999000 | 22.400 | 3.11 |
+| 4000 | 7998000 | 91.947 | 4.10 |
+| 8000 | 31996000 | 498.054 | 5.42 |
+| 16000 | 127992000 | 2050.000 | 4.12 |
+
+### Comparación entre predicción y resultados
+Se predijo que al duplicar la cantidad de ventas, el tiempo de ejecución aumentaría aproximadamente cuatro veces.
+Los resultados muestran un crecimiento cercano a esta predicción, aunque existen variaciones debido a las condiciones de ejecución y al costo de las búsquedas adicionales.
+La función presenta una complejidad temporal cuadrática O(n²), debido a los dos ciclos anidados.
+
+### Estimación para grandes volúmenes
+
+Se utilizó como referencia la última medición: 16000 ventas en 2.050 segundos.
+
+Fórmula utilizada:
+Tiempo estimado = tiempo base × (cantidad nueva / cantidad base)²
+
+**Para 100000 ventas:**
+
+2.050 × (100000 / 16000)² = 80.08 segundos.
+
+Tiempo estimado: 1 minuto y 20 segundos.
+
+**Para 1000000 de ventas:**
+
+2.050 × (1000000 / 16000)² = 8007.81 segundos.
+
+Tiempo estimado: aproximadamente 2 horas y 13 minutos.
+
+Estas estimaciones se calcularon a partir de las mediciones reales, suponiendo un crecimiento cuadrático.
+
+### Costo oculto del método includes
+El método includes busca un cliente dentro del arreglo recurrentes para evitar agregarlo más de una vez.
+En el peor caso, debe recorrer todo el arreglo de clientes recurrentes antes de encontrar el elemento o determinar que no existe.
+Si existen r clientes recurrentes, una búsqueda puede tener un costo O(r).
+Sin embargo, debido al operador &&, esta búsqueda solamente se realiza cuando los clientes de las dos ventas coinciden. El costo acumulado de estas búsquedas está limitado por la distribución de los clientes y la cantidad de ventas.
+El peor caso temporal de la función completa sigue siendo O(n²), pero includes agrega trabajo adicional que puede aumentar el tiempo de ejecución.
+
+### Segunda medición y prueba con 100000 ventas
+Como la estimación inicial para 100000 ventas fue de 80.08 segundos, se realizó la prueba porque el tiempo estimado era inferior a dos minutos.
+
+| Cantidad de ventas | Tiempo real (ms) |
+|---:|---:|
+| 1000 | 9.479 |
+| 2000 | 30.690 |
+| 4000 | 90.277 |
+| 8000 | 501.505 |
+| 16000 | 1860 |
+| 100000 | 106606 |
+
+### Comparación entre estimación y resultado real
+
+- Tiempo estimado: 80.08 segundos.
+- Tiempo real: 106.606 segundos.
+- Diferencia aproximada: 26.53 segundos.
+- El tiempo real fue aproximadamente un 33.12 % superior al estimado.
+
+La función terminó antes de los dos minutos. Las diferencias entre las mediciones demuestran que Big O describe el crecimiento del trabajo, pero no determina exactamente el tiempo de ejecución.
+
+### Nueva estimación para 1000000 de ventas
+Se utilizó como referencia el tiempo real obtenido con 100000 ventas.
+106.606 × (1000000 / 100000)² = 10660.6 segundos.
+El nuevo tiempo estimado es de 2 horas, 57 minutos y 40.6 segundos.
+No se ejecutó la prueba con un millón de ventas debido al elevado tiempo de procesamiento estimado.
+
+### Conclusión
+El reporte de clientes recurrentes funciona correctamente con pocas ventas, pero se vuelve considerablemente más lento cuando aumenta el historial.
+Esto sucede porque el sistema compara cada venta con todas las siguientes, realizando una gran cantidad de trabajo repetitivo.
+Con 100000 ventas, el reporte tardó 1 minuto y 46.606 segundos. Según esta medición, procesar un millón de ventas podría tardar aproximadamente tres horas.
+Ante el crecimiento comercial esperado de Café Origen, será necesario mejorar la forma en que el sistema identifica a los clientes recurrentes para reducir los tiempos de espera y garantizar un mejor rendimiento.
