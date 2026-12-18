@@ -461,3 +461,109 @@ Aunque ambas funciones tienen una complejidad temporal O(n), la versión de una 
 La cadena de métodos es legible, pero la versión con for...of también es fácil de comprender y utiliza menos memoria adicional.
 Debido a que el servidor del marketplace tendrá memoria limitada, se prioriza el uso eficiente de los recursos.
 Se conservan ambas implementaciones como evidencia de la comparación realizada.
+
+## MiniReto Día 2 - Parte 8
+
+### Objetivo
+Consolidar el análisis temporal y espacial del motor de analítica en un informe técnico de rendimiento correspondiente a la versión v0.2.
+
+### Actividades realizadas
+Se amplió el archivo medir.js para obtener los tiempos de ejecución de las funciones del motor utilizando 10000 ventas generadas aleatoriamente.
+Se utilizaron las mediciones de los MiniRetos anteriores para clasificar las funciones según su complejidad temporal y espacial.
+Se creó el archivo RENDIMIENTO.md para documentar las mediciones, las proyecciones, los riesgos y el plan de optimización.
+
+### Principales resultados
+
+| Indicador | Resultado |
+|---|---|
+| Tiempo de clientesRecurrentes con 10000 ventas | 590.925 ms |
+| Tiempo de totalCiudadCadena con 10000 ventas | 1.199 ms |
+| Tiempo de totalCiudadUnaPasada con 10000 ventas | 1.000 ms |
+| Tiempo real de clientesRecurrentes con 100000 ventas | 106.606 segundos |
+| Proyección de clientesRecurrentes con 1000000 de ventas, basada en 100000 ventas | 2 horas, 57 minutos y 40.6 segundos |
+| Función de mayor riesgo | clientesRecurrentes |
+| Complejidad temporal actual | O(n²) |
+| Complejidad temporal propuesta | O(n) |
+
+### Decisiones tomadas
+
+Se priorizó la función clientesRecurrentes para la siguiente etapa de optimización debido a su crecimiento cuadrático.
+Se seleccionó totalCiudadUnaPasada como la versión preferida para las consultas por ciudad, debido a que utiliza memoria adicional constante.
+Se conservaron las implementaciones anteriores como evidencia del proceso de aprendizaje y comparación de algoritmos.
+
+### Conclusión
+
+Durante el Día 2 se comprobó que la eficiencia de un algoritmo no depende únicamente de que produzca un resultado correcto.
+También es necesario analizar cómo aumenta su tiempo de ejecución y su consumo de memoria cuando crece la cantidad de datos.
+Las mediciones realizadas permitieron identificar problemas de rendimiento y establecer prioridades de optimización fundamentadas en evidencia.
+
+
+## MiniReto Día 3 - Parte 9
+
+## Optimización de clientes recurrentes
+
+### 1. Entender
+
+- Entrada: un arreglo de ventas.
+- Salida: los identificadores de los clientes que realizaron más de una compra, sin repetirlos.
+- Restricciones: procesar 100000 ventas en menos de un segundo y no modificar el arreglo original.
+
+### 2. Ejemplos y casos borde
+
+| Clientes de las ventas | Resultado esperado |
+|---|---|
+| C01, C02, C01, C03, C02 | C01, C02 |
+| C01, C02, C03 | Ninguno |
+| C01, C01, C01 | C01 |
+| C01 | Ninguno |
+| Arreglo vacío | Ninguno |
+
+### 3. Fuerza bruta
+
+La solución original compara cada venta con todas las siguientes para encontrar clientes repetidos.
+Los ciclos anidados realizan n × (n - 1) / 2 comparaciones, lo que representa un crecimiento cuadrático O(n²).
+Además, includes realiza búsquedas dentro del arreglo de recurrentes, por lo que el peor caso de la función completa puede llegar a O(n³).
+
+### 4. Optimizar
+
+Utilizar un Set para guardar los clientes que ya fueron vistos y otro para almacenar los recurrentes.
+También se puede utilizar un Map para contar las compras de cada cliente y seleccionar aquellos que tengan más de una.
+De esta manera, se evita comparar cada venta con todas las demás. Ambas soluciones tienen un tiempo esperado O(n) y un espacio O(n) en el peor caso.
+
+### 5. Implementar
+
+Se crearon tres funciones:
+
+- clientesRecurrentesSet: guarda los clientes vistos y los recurrentes en dos Set.
+- comprasPorCliente: utiliza un Map para contar las compras de cada cliente.
+- clientesRecurrentesMap: selecciona los clientes que tienen más de una compra.
+
+### 6. Probar
+
+| Caso | Original | Set | Map | Resultado |
+|---|---:|---:|---:|---|
+| 12 ventas | 3 | 3 | 3 | OK |
+| 5000 ventas | 1320 | 1320 | 1320 | OK |
+| Arreglo vacío | 0 | 0 | 0 | OK |
+| Una venta | 0 | 0 | 0 | OK |
+| Un cliente con tres compras | 1 | 1 | 1 | OK |
+| Tres clientes diferentes | 0 | 0 | 0 | OK |
+
+Se ordenaron los resultados antes de compararlos. Las tres funciones devolvieron los mismos clientes en todas las pruebas.
+
+### Medición de tiempos
+
+| Ventas | Original (ms) | Set (ms) | Map (ms) |
+|---:|---:|---:|---:|
+| 1000 | 3.713 | 0.296 | 0.279 |
+| 10000 | 623.530 | 2.552 | 3.489 |
+| 100000 | 106606 | 24.586 | 18.133 |
+
+El tiempo de la función original con 100000 ventas se tomó de una medición anterior para evitar repetir una prueba tan lenta.
+Los resultados muestran que las versiones con Set y Map tienen un crecimiento cercano al lineal, mientras que la versión original crece mucho más rápido.
+Ambas versiones optimizadas cumplen el requisito de procesar 100000 ventas en menos de un segundo.
+
+### Intercambio entre tiempo y memoria
+Las nuevas funciones utilizan memoria adicional para guardar los clientes vistos o la cantidad de compras de cada uno.
+Su complejidad espacial es O(n) en el peor caso, pero su complejidad temporal esperada es O(n).
+Se utiliza más memoria para evitar comparaciones repetidas y reducir el tiempo de ejecución. Considero que este intercambio es conveniente porque permite procesar grandes cantidades de ventas sin generar tiempos de espera elevados.

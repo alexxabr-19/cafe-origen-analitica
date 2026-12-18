@@ -12,7 +12,11 @@ const {
     unidadesPorProducto,
     topProductosPorValor,
     totalCiudadCadena,
-    totalCiudadUnaPasada
+    totalCiudadUnaPasada,
+    clientesRecurrentes,
+    clientesRecurrentesSet,
+    clientesRecurrentesMap,
+    comprasPorCliente
 } = require("./analitica.js");
 
 const ventasOriginales = JSON.stringify(ventas);
@@ -79,3 +83,54 @@ if (resultadoCadena === resultadoUnaPasada) {
 } else {
     console.log("Comparación: DIFERENTE");
 }
+
+console.log("\nCOMPARACIÓN DE CLIENTES RECURRENTES");
+
+function compararRecurrentes(ventas) {
+    const original = clientesRecurrentes(ventas).sort();
+    const resultadoSet = clientesRecurrentesSet(ventas).sort();
+    const resultadoMap = clientesRecurrentesMap(ventas).sort();
+
+    console.log("Cantidad de ventas:", ventas.length);
+    console.log("Recurrentes original:", original.length);
+    console.log("Recurrentes Set:", resultadoSet.length);
+    console.log("Recurrentes Map:", resultadoMap.length);
+
+    if (
+        JSON.stringify(original) === JSON.stringify(resultadoSet) &&
+        JSON.stringify(original) === JSON.stringify(resultadoMap)
+    ) {
+        console.log("Comparación: OK");
+    } else {
+        console.log("Comparación: DIFERENTE");
+    }
+}
+
+compararRecurrentes(ventas);
+compararRecurrentes(generarVentas(5000));
+
+console.log("\nCompras por cliente:");
+console.log(comprasPorCliente(ventas));
+
+console.log("\nCasos borde:");
+
+compararRecurrentes([]);
+compararRecurrentes([{ cliente: "C01" }]);
+
+compararRecurrentes([
+    { cliente: "C01" },
+    { cliente: "C01" },
+    { cliente: "C01" }
+]);
+
+compararRecurrentes([
+    { cliente: "C01" },
+    { cliente: "C02" },
+    { cliente: "C03" }
+]);
+
+const clientesUnicos = new Set(
+    ventas.map(venta => venta.cliente)
+);
+
+console.log("Clientes únicos:", clientesUnicos.size);
